@@ -22,8 +22,11 @@ jobs:
       - run: npx vite build --base=/invitacion-boda-camila-mateo/
       - name: Fix root-relative asset paths for project Pages site
         run: |
-          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|"/src/assets/|"/invitacion-boda-camila-mateo/src/assets/|g' {} +
-          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i "s|'/src/assets/|'/invitacion-boda-camila-mateo/src/assets/|g" {} +
+          grep -R -o -E '.{0,40}src/assets.{0,60}' dist/assets/*.js | head -20 || true
+          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/src/assets/|/invitacion-boda-camila-mateo/src/assets/|g' {} +
+          find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/invitacion-boda-camila-mateo/invitacion-boda-camila-mateo/|/invitacion-boda-camila-mateo/|g' {} +
+          grep -R -o -E '.{0,40}src/assets.{0,60}' dist/assets/*.js | head -20 || true
+          ls dist/src/assets/images | head
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
