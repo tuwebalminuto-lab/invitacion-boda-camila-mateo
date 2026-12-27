@@ -1,0 +1,6 @@
+{
+  "name": "Camila y Mateo — Boda Acuarela",
+  "description": "Invitación de boda digital interactiva de estilo acuarela para Camila y Mateo, con cuenta atrás, programa del día, ubicaciones, código de vestimenta, detalles de autobús y alojamiento, lista de regalos y confirmación de asistencia (RSVP).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

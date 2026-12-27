@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+:root {
+  --paper-bg: #FAF8F4;
+  --paper-surface: #F3EFE7;
+  --paper-card: #FFFFFF;
+  --ink-primary: #2D312E;
+  --ink-secondary: #5A5F5B;
+  --ink-muted: #767B76;
+  --hairline: rgba(45, 49, 46, 0.12);
+
+  /* Default palette: Azul (dusty blue & soft sage) */
+  --wash-primary: #6E8FA3;
+  --wash-primary-deep: #3E5D70;
+  --wash-primary-soft: rgba(110, 143, 163, 0.22);
+  --wash-secondary: #8FA899;
+  --wash-secondary-soft: rgba(143, 168, 153, 0.22);
+  --wash-accent: #C7B299;
+  --wash-accent-soft: rgba(199, 178, 153, 0.22);
+  --wash-blush: rgba(216, 186, 180, 0.16);
+}
+
+[data-palette="rosa"] {
+  --wash-primary: #C48284;
+  --wash-primary-deep: #854E50;
+  --wash-primary-soft: rgba(196, 130, 132, 0.26);
+  --wash-secondary: #98A98E;
+  --wash-secondary-soft: rgba(152, 169, 142, 0.2);
+  --wash-accent: #CFAF97;
+  --wash-accent-soft: rgba(207, 175, 151, 0.22);
+  --wash-blush: rgba(232, 184, 188, 0.3);
+}
+
+[data-palette="esmeralda"] {
+  --wash-primary: #4F7F6E;
+  --wash-primary-deep: #305548;
+  --wash-primary-soft: rgba(79, 127, 110, 0.26);
+  --wash-secondary: #8AA696;
+  --wash-secondary-soft: rgba(138, 166, 150, 0.24);
+  --wash-accent: #C7B299;
+  --wash-accent-soft: rgba(199, 178, 153, 0.22);
+  --wash-blush: rgba(182, 206, 193, 0.24);
+}
+
+[data-palette="beige"] {
+  --wash-primary: #A68A70;
+  --wash-primary-deep: #6E5642;
+  --wash-primary-soft: rgba(166, 138, 112, 0.25);
+  --wash-secondary: #97A38D;
+  --wash-secondary-soft: rgba(151, 163, 141, 0.2);
+  --wash-accent: #D2BFA6;
+  --wash-accent-soft: rgba(210, 191, 166, 0.28);
+  --wash-blush: rgba(226, 206, 184, 0.26);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--paper-bg);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  /* Subtle cotton-rag watercolor paper texture */
+  .paper-grain {
+    background-image:
+      radial-gradient(ellipse 65% 45% at 18% 12%, var(--wash-primary-soft), transparent 72%),
+      radial-gradient(ellipse 55% 40% at 84% 26%, var(--wash-secondary-soft), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 50% 88%, var(--wash-blush), transparent 72%);
+  }
+
+  .font-script {
+    font-family: "Pinyon Script", "Cormorant Garamond", cursive;
+  }
+
+  .font-serif-editorial {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+}
+
+.watercolor-wash {
+  position: relative;
+}
+
+.watercolor-wash::before {
+  content: "";
+  position: absolute;
+  inset: -18px -28px;
+  border-radius: 58% 42% 52% 48% / 44% 55% 45% 56%;
+  background:
+    radial-gradient(ellipse at 35% 40%, var(--wash-primary-soft) 0%, transparent 65%),
+    radial-gradient(ellipse at 70% 60%, var(--wash-secondary-soft) 0%, transparent 68%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(8px);
+}
+
+.watercolor-wash-band {
+  background:
+    radial-gradient(ellipse 70% 55% at 12% 50%, var(--wash-primary-soft), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 88% 45%, var(--wash-secondary-soft), transparent 70%),
+    linear-gradient(180deg, rgba(243, 239, 231, 0.55) 0%, rgba(250, 248, 244, 0.92) 50%, rgba(243, 239, 231, 0.45) 100%);
+}
+
+.aquarelle-blend {
+  mix-blend-mode: multiply;
+}
+
+.aquarelle-vignette {
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, black 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, black 66%, transparent 100%);
+}
+
+.deckle-frame {
+  background: #FAF8F4;
+  box-shadow:
+    0 12px 34px -18px rgba(45, 49, 46, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+.brush-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--wash-primary-soft) 18%,
+    var(--hairline) 50%,
+    var(--wash-secondary-soft) 82%,
+    transparent 100%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes splashDrift {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.04) rotate(0.8deg);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.78;
+  }
+}
+
+@keyframes washBloomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes brushSpread {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes coupleFadeReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  20% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes textRiseReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-in {
+  animation: softFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gentle-zoom {
+  animation:
+    coupleFadeReveal 3.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    gentleZoom 20s ease-in-out 3.6s infinite;
+  transform-origin: center 35%;
+}
+
+.animate-splash-drift {
+  animation:
+    washBloomIn 2.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+    splashDrift 14s ease-in-out 2.2s infinite;
+}
+
+.brush-reveal-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brushSpread 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.brush-reveal-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brushSpread 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+
+.brush-reveal-3 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brushSpread 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+.brush-reveal-4 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brushSpread 2.1s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+}
+
+.brush-reveal-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: brushSpread 1.3s cubic-bezier(0.22, 1, 0.36, 1) 1.75s both;
+}
+
+.animate-text-reveal {
+  animation: textRiseReveal 1.6s cubic-bezier(0.22, 1, 0.36, 1) 1.5s both;
+}
+
+.animate-meta-reveal {
+  animation: textRiseReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) 2.05s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-soft-in,
+  .animate-gentle-zoom,
+  .animate-splash-drift,
+  .brush-reveal-1,
+  .brush-reveal-2,
+  .brush-reveal-3,
+  .brush-reveal-4,
+  .brush-reveal-drop,
+  .animate-text-reveal,
+  .animate-meta-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
