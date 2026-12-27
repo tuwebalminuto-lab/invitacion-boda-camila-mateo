@@ -21,10 +21,13 @@ jobs:
       - run: npm install --legacy-peer-deps
       - run: npx vite build --base=/invitacion-boda-camila-mateo/
       - name: Fix root-relative asset paths for project Pages site
+        env:
+          V: ${{ github.sha }}
         run: |
           find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/src/assets/|/invitacion-boda-camila-mateo/src/assets/|g' {} +
           find dist -type f \( -name '*.js' -o -name '*.html' -o -name '*.css' \) -exec sed -i 's|/invitacion-boda-camila-mateo/invitacion-boda-camila-mateo/|/invitacion-boda-camila-mateo/|g' {} +
-          sed -i -E "s|(\.js|\.css)\"|\\1?v=${{ github.sha }}\"|g" dist/index.html
+          sed -i "s|.js\"|.js?v=$V\"|g" dist/index.html
+          sed -i "s|.css\"|.css?v=$V\"|g" dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
